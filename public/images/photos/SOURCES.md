@@ -1,0 +1,46 @@
+# Product photo sources
+
+Real photos downloaded locally (not hotlinked). Source page per image for provenance/attribution.
+
+- `honey-jar.jpg` — query: glass jar of honey product photo — source: https://foodshot.ai/solutions
+- `raw-honey.jpg` — query: raw honey jar with honeycomb dipper — source: https://heartandsoil.co/blog/raw-honey-benefits/
+- `mustard-oil.jpg` — query: mustard oil bottle product — source: https://www.farisbarakah.com/
+- `ghee.jpg` — query: jar of ghee clarified butter — source: https://bg.lifestyle.fit/%D1%85%D1%80%D0%B0%D0%BD%D0%B0/%D1%81%D1%83%D0%BF%D0%B5%D1%80%D1%85%D1%80%D0%B0%D0%BD%D0%B8/%D0%BA%D0%B0%D0%BA%D0%B2%D0%BE-%D0%B5-%D0%B3%D1%85%D0%B8
+- `ajwa-dates.jpg` — query: ajwa dates bowl — source: https://www.mrsowner.com/
+- `medjool-dates.jpg` — query: medjool dates fruit bowl — source: https://rabbidate.com/about-us/
+- `masala-spices.jpg` — query: indian spice powders bowls masala — source: https://ekcupcoffee.substack.com/p/everything-we-talk-about-when-we
+- `turmeric.jpg` — query: turmeric powder bowl — source: None
+- `mixed-nuts.jpg` — query: mixed nuts bowl almonds cashew — source: https://myloview.se/canvastavlor/amne/mandel/57/
+- `cashew.jpg` — query: cashew nuts bowl — source: https://www.catena.ro/alimente-bogate-in-fier-recomandari-si-beneficii-pentru-sanatate
+- `tea.jpg` — query: black tea leaves cup teapot — source: https://foodiemag.co.za/10-benefits-of-drinking-tea/
+- `rice.jpg` — query: basmati rice grains bowl sack — source: https://www.desidukan.de/
+- `atta-flour.jpg` — query: whole wheat flour bowl atta — source: https://samarthflour.com/
+- `lentils-dal.jpg` — query: red lentils dal bowl — source: https://gymky.com/en/recipes/32323-lentils-dal
+- `earbuds.jpg` — query: wireless earbuds charging case product — source: None
+- `smartwatch.jpg` — query: smartwatch product photo — source: https://rdbrinde.com.br/brinde/smartwatch-idw26-e-09316-58351
+- `laptop.jpg` — query: laptop computer product photo — source: https://cloverindustrial.en.made-in-china.com/product/fFGtkxWHqVcn/China-2024-Hot-Sale-15-6-Slim-Laptop-Computer-Intel-Core-I5-12600h-8GB-RAM-512GB-SSD-Windows-10-with-Backlit-Keyboard-Notebook.html
+- `speaker.jpg` — query: portable bluetooth speaker product — source: https://collab.whiteboard.fi/wood-base-calendar-ecoae-gifts-limited/
+- `panjabi-kurta.jpg` — query: men kurta panjabi clothing — source: https://underpin.co.me/India-l-Type-of-Kurtas-for-Men-2024-Men-Deserve-6447826.html
+- `saree.jpg` — query: woman wearing colorful saree — source: https://satyapaul.com/product/rose-ember-saree-17374427
+- `kids-tshirt.jpg` — query: kids t-shirt clothing folded — source: None
+- `sneakers.jpg` — query: leather sneakers shoes product — source: https://pt.mychonly.com/oem-shoes/men-s-brown-casual-leather-sneakers.html
+- `cookware.jpg` — query: non stick cookware pots set kitchen — source: https://es.made-in-china.com/co_qycookware/product_Wholesale-10PCS-Black-Nonstick-Cooking-Pot-Set-Frying-Pan-Casserole-Non-Stick-Cookware_ysoiyneeng.html
+- `blender.jpg` — query: kitchen blender smoothie maker appliance — source: https://sa.made-in-china.com/co_nbyounger/product_300W-Personal-Powerful-Smoothie-Magic-Mix-Food-Blender_reeuroyhg.html
+- `face-serum.jpg` — query: vitamin c face serum bottle skincare — source: https://paopano.photography/product
+- `dumbbell.jpg` — query: adjustable dumbbell gym weights — source: https://www.zipy.ro/p/ali/dumbbell-100kg-5kg-10kg-15kg-24kg-40kg-custom-gym-fitness-adjustable-dumbbells-for-sale-cheap/1005006795058412/
+- `baby-diapers.jpg` — query: baby diapers pack — source: https://www.lazada.vn/products/van-chuyen-nhanh10050-mieng-bim-quan-dan-baby-pants-hang-xuat-nhat-bim-mem-mong-tham-hut-tot-hang-chinh-hangsize-s-m-l-xl-xxl-xxxl-xxxxl-i2600208985.html
+- `building-blocks.jpg` — query: colorful building blocks toys children — source: https://www.860029.com/s/45005.html
+- `books.jpg` — query: stack of novels books — source: https://www.realclearbooks.com/2026/12/18/the_10_best_fiction_books_of_2026_1226827.html
+- `cat-food.jpg` — query: cat food bowl pet cat eating — source: https://www.championcat.cl/blog/uso-de-diferentes-platos-de-comida-para-gatos/
+- `helmet.jpg` — query: motorcycle helmet product — source: https://broncolor.swiss/news/how-to-shoot-product-photograph-helmet
+- `drill.jpg` — query: cordless drill machine tool — source: None
+- `guitar.jpg` — query: acoustic guitar — source: https://guitar-epng.blogspot.com/2018/12/41-inch-folk-guitar-acoustic-guitar.html
+- `desk-organizer.jpg` — query: desk organizer office supplies — source: https://www.desertcart.sc/products/129380845-liry-products-brown-wooden-desk-organizer-multiple-compartments-3-drawers-slots-2-shelves-racks-holder-office-supplies-caddy-tabletop-storage-desktop-stationery-accessory-sorter-home-kitchen
+- `necklace.jpg` — query: gold necklace jewellery set — source: https://exokxjmbp.blob.core.windows.net/necklace-designs-gold-with-price.html
+- `coconut-oil.jpg` — query: coconut oil jar bottle — source: https://chinese.alibaba.com/product-detail/Variety-type-of-coconut-oil-exporting-11000011594190.html
+- `snacks.jpg` — query: roasted snacks chanachur bowl — source: https://www.desertcart.com.py/products/111526906-fakira-jamshedpur-medium-spicy-chanachur-indian-savory-snack-mix-200-gm
+- `smartphone.jpg` — query: android smartphone product photo — source: https://picmasa.com/explore/powered-by-android-png
+- `headphones.jpg` — query: over ear wireless headphones product — source: https://www.creativemarketingincentives.biz/rhino190/incentives
+- `men-shirt.jpg` — query: men cotton shirt folded clothing — source: https://lbb.in/delhi/braeburn-kolkata-for-new-menswear-company/
+- `water-bottle.jpg` — query: stainless steel water bottle product — source: None
+- `hair-oil.jpg` — query: herbal hair oil bottle — source: https://www.sahajorganics.com/shop.php?sort=popularity

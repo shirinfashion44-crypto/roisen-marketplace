@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoisenBD | Online Shopping in Bangladesh – Marketplace</title>
+<style>
+:root{--green:#067d62;--green2:#0a6b50;--orange:#f97316;--navy:#131921;--navy2:#232f3e;--bg:#eaeded;--ink:#0f1111;--mut:#565959;--line:#d5d9d9;--card:#fff;--link:#007185;--red:#cc0c39;--yellow:#ffd814;--yellow2:#ffa41c}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+a{color:var(--link);text-decoration:none;cursor:pointer}a:hover{color:#c7511f;text-decoration:underline}button{cursor:pointer;font:inherit}
+.ic{width:18px;height:18px;vertical-align:-3px;flex:none}.ic.sm{width:14px;height:14px}.ic.lg{width:26px;height:26px}
+/* Amazon-style header */
+.top{background:var(--navy);color:#fff;padding:8px 14px;display:flex;gap:6px;align-items:center;position:sticky;top:0;z-index:60}
+.top a{color:#fff}.top a:hover{text-decoration:none}
+.hblock{border:1px solid transparent;border-radius:3px;padding:5px 8px;line-height:1.15;white-space:nowrap}
+.hblock:hover{border-color:#fff}.hblock small{display:block;font-size:11px;color:#ccc}.hblock b{font-size:13px}
+.logo{font-size:24px;font-weight:900;color:#fff;letter-spacing:-.5px;padding:4px 8px;border:1px solid transparent;border-radius:3px;line-height:1}
+.logo:hover{border-color:#fff}.logo span{color:var(--orange)}.logo .swoosh{display:block;height:5px;border-bottom:3px solid #2ea86f;border-radius:50%;margin:1px 14px 0 2px}
+.search{flex:1;display:flex;min-width:180px;height:42px;border-radius:5px;overflow:hidden;background:#fff}
+.search:focus-within{box-shadow:0 0 0 3px var(--orange)}
+.search select{width:auto;max-width:150px;margin:0;border:0;border-right:1px solid var(--line);background:#f3f3f3;font-size:12px;padding:0 6px;border-radius:0}
+.search input{flex:1;margin:0;border:0;padding:10px;font-size:15px;border-radius:0;min-width:60px}
+.search button{background:#febd69;border:0;padding:0 16px;color:#333}.search button:hover{background:#f3a847}
+.cartlink{position:relative;display:flex;align-items:flex-end;gap:2px}.cartlink .ic{width:34px;height:34px}
+.badge{position:absolute;left:17px;top:-4px;color:#f08804;font-weight:900;font-size:16px;background:none;padding:0}
+.catnav{background:var(--navy2);color:#fff;display:flex;gap:2px;overflow-x:auto;padding:4px 10px;white-space:nowrap;font-size:13px;scrollbar-width:thin}
+.catnav a{color:#fff;padding:6px 9px;border:1px solid transparent;border-radius:3px;display:inline-flex;gap:5px;align-items:center}
+.catnav a:hover{border-color:#fff;text-decoration:none}.catnav .ic{width:15px;height:15px;color:#febd69}
+.wrap{max-width:1500px;margin:auto;padding:0 14px 18px}
+.hero{background:linear-gradient(180deg,#0b3d5c 0%,#067d62 55%,#eaeded 100%);color:#fff;margin:0 -14px;padding:34px 34px 110px;position:relative}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,4vw,44px);max-width:760px}.hero p{max-width:680px;font-size:16px}
+.homecards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:-92px 0 18px;position:relative;z-index:2}
+.hcard{background:#fff;padding:18px 18px 14px;min-height:300px;display:flex;flex-direction:column}
+.hcard h3{margin:0 0 12px;font-size:20px}.hcard img{width:100%;height:190px;object-fit:cover}
+.hcard .quad{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hcard .quad img{height:82px}
+.hcard .quad span{font-size:12px;color:var(--ink)}.hcard a{margin-top:auto;padding-top:10px;font-size:13px}
+.btn{background:var(--yellow);color:#0f1111;border:1px solid #fcd200;border-radius:99px;padding:9px 18px;font-weight:500;box-shadow:0 2px 5px rgba(213,217,217,.5);display:inline-block;text-align:center}
+.btn:hover{background:#f7ca00;text-decoration:none;color:#0f1111}.btn.green{background:var(--yellow2);border-color:#ff8f00}.btn.green:hover{background:#fa8900}
+.btn.ghost{background:#fff;border-color:var(--line)}.btn.small{padding:6px 13px;font-size:13px}.btn.red{background:#fff;border-color:#e5a3a3;color:#b91c1c}.btn:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:14px}
+.card{background:var(--card);padding:14px;display:flex;flex-direction:column;gap:5px}
+.card img.ph{width:100%;height:210px;object-fit:cover;background:#f7f7f7;cursor:pointer}
+.card .ttl{color:var(--ink);font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px}
+.card .ttl:hover{color:#c7511f}
+.price{font-size:24px;font-weight:500;color:var(--ink)}.price sup{font-size:12px}.old{text-decoration:line-through;color:var(--mut);font-size:13px}
+.off{color:var(--red);font-weight:700}.dealbadge{background:var(--red);color:#fff;padding:3px 7px;border-radius:3px;font-size:12px;font-weight:700;display:inline-block}
+.mut{color:var(--mut);font-size:13px}.stars{display:inline-flex;gap:1px;vertical-align:-2px}.stars svg{width:16px;height:16px}
+.fast{color:#067d62;font-weight:900;font-style:italic;font-size:13px}.fast b{color:#f08804}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:14px 0}
+.tile{background:#fff;padding:12px;text-align:left;color:var(--ink);font-weight:700;font-size:13px}
+.tile:hover{text-decoration:none;color:#c7511f}.tile img{width:100%;height:110px;object-fit:cover;margin-bottom:8px}
+.tile .ic{color:var(--green)}
+.section{background:#fff;padding:18px;margin:0 0 18px}.section h2,.wrap>h2{font-size:21px;margin:4px 0 14px}
+.spon{font-size:11px;color:var(--mut)}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid #a6a6a6;border-radius:4px;margin:4px 0 12px;background:#fff;font:inherit}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#e77600;box-shadow:0 0 0 3px rgba(228,121,17,.35)}
+label{font-size:13px;font-weight:700}
+.form{max-width:420px;margin:26px auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px}
+.layout{display:grid;grid-template-columns:240px 1fr;gap:16px;align-items:start;margin-top:16px}
+.side{background:#fff;border:1px solid var(--line);padding:12px;position:sticky;top:118px}
+.side a{display:flex;gap:9px;align-items:center;padding:8px 9px;border-radius:4px;font-size:13.5px;color:var(--ink)}
+.side a .ic{color:var(--green)}.side a.on{background:#fef3e2;font-weight:700;box-shadow:inset 3px 0 var(--orange)}.side a:hover{background:#f7fafa;text-decoration:none}
+.panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:14px;overflow-x:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px}.stat b{font-size:24px;display:block;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f7fafa}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;background:#fef3e2;color:#9a3412;font-size:12px;font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(15,17,17,.6);z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
+.modalbox{background:#fff;border-radius:8px;max-width:1180px;width:100%;padding:22px;margin:auto}
+.pdetail{display:grid;grid-template-columns:minmax(280px,460px) 1fr 260px;gap:26px;align-items:start}
+.pdetail .mainimg{width:100%;max-height:520px;object-fit:cover;border:1px solid var(--line)}
+.buybox{border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.buybox .btn{width:100%}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:13px 20px;border-radius:8px;z-index:99;box-shadow:0 8px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grow{flex:1}
+.chatbox{height:320px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:12px;background:#fff}
+.msg{max-width:78%;padding:9px 12px;border-radius:14px;margin:7px 0;background:#f0f2f2}.msg.me{margin-left:auto;background:#dcfce7}
+.shopwrap{display:grid;grid-template-columns:210px 1fr;gap:18px;align-items:start;margin-top:14px}
+.filters{background:#fff;border:1px solid var(--line);padding:14px;position:sticky;top:118px;max-height:80vh;overflow:auto}
+.filters a{display:flex;gap:8px;align-items:center;padding:5px 4px;color:var(--ink);font-size:13px}.filters a.on{font-weight:900;color:#c7511f}.filters .ic{color:var(--green)}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 18px}
+.trust div{background:#fff;padding:16px;display:flex;gap:12px;align-items:center}.trust .ic{width:30px;height:30px;color:var(--green)}
+.backtop{background:#37475a;color:#fff;text-align:center;padding:15px;cursor:pointer;font-size:13px}.backtop:hover{background:#485769}
+footer{background:var(--navy2);color:#ddd;padding:34px 20px 26px;margin-top:0;font-size:13px}
+footer a{color:#ddd}.footcols{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+footer h4{color:#fff;margin:0 0 10px}footer .footcols a{display:block;padding:3px 0}
+.footbase{text-align:center;border-top:1px solid #3a4553;margin-top:26px;padding-top:18px;color:#999}
+@media(max-width:1000px){.homecards{grid-template-columns:1fr 1fr}.pdetail{grid-template-columns:1fr 1fr}.buybox{grid-column:1/-1}.trust{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.layout,.shopwrap{grid-template-columns:1fr}.side,.filters{position:static}.side{display:flex;overflow-x:auto}.side a{white-space:nowrap}
+.hblock.hideM{display:none}.search select{display:none}.footcols{grid-template-columns:1fr 1fr}.homecards{grid-template-columns:1fr}.pdetail{grid-template-columns:1fr}.hero{padding:26px 18px 100px}}
+</style></head><body>
+<header class="top">
+  <a class="logo" href="#/">Roisen<span>BD</span><i class="swoosh"></i></a>
+  <a class="hblock hideM" href="#/account"><small>Deliver to</small><b id="deliverTo">Bangladesh</b></a>
+  <div class="search"><select id="searchCat" aria-label="Search category"><option value="">All</option></select>
+  <input id="q" placeholder="Search RoisenBD" onkeydown="if(event.key==='Enter')doSearch()">
+  <button onclick="doSearch()" aria-label="Search"><svg class="ic lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button></div>
+  <a class="hblock" href="#/account"><small id="navHello">Hello, sign in</small><b>Account &amp; Lists</b></a>
+  <a class="hblock hideM" href="#/account"><small>Returns</small><b>&amp; Orders</b></a>
+  <a class="hblock cartlink" href="#/cart" aria-label="Cart"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.2L21.5 7H6"/></svg><span class="badge" id="cartCount">0</span><b>Cart</b></a>
+</header>
+<nav class="catnav" id="catnav"></nav>
+<main class="wrap" id="app"><p>Loading Roisen Marketplace…</p></main>
+<div class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</div>
+<footer><div class="footcols">
+<div><h4>Get to Know Us</h4><a href="#/shop">About Roisen</a><a href="#/shop">All Categories</a><a href="#/sellercentral">Sell on Roisen</a><a href="#/admin">Super Admin</a></div>
+<div><h4>Make Money with Us</h4><a href="#/sell-register">Become a Seller</a><a href="#/sellercentral">Seller Central</a><a href="#/account">Referral &amp; Earn</a><a href="#/sellercentral">Sponsored Ads</a></div>
+<div><h4>Payment &amp; Delivery</h4><a href="#/cart">Cash on Delivery</a><a href="#/cart">bKash · Nagad · Rocket</a><a href="#/account">Track Your Order</a><a href="#/account">Returns &amp; Refunds</a></div>
+<div><h4>Contact Roisen</h4><span id="footContact"></span><br>Cash on Delivery · bKash · Nagad · Rocket<br>Delivery inside Dhaka ৳90, outside ৳130</div>
+</div><div class="footbase"><b style="color:#fff">RoisenBD</b> — Pure &amp; organic food, plus a full multi-vendor marketplace for Bangladesh.<br>30 categories · Verified sellers · Guest checkout available</div></footer>
+<div id="overlay"></div>
+<script>
+let user=null,seller=null,categories=[],cart=JSON.parse(localStorage.getItem('roisen_cart')||'[]');
+let sellerTab='dashboard',adminTab='dashboard',accountTab='dashboard';
+const $=id=>document.getElementById(id);
+const money=n=>'৳'+Number(n||0).toLocaleString('en-IN');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- inline SVG icons (no emoji icons) ---------- */
+const ICON_PATHS={
+search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>',
+cart:'<circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.2L21.5 7H6"/>',
+menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+heart:'<path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.6c0 5.8-8.5 10.9-8.5 10.9Z"/>',
+truck:'<path d="M2 6h12v11H2zM14 10h4l3 3v4h-7"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
+shield:'<path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+returns:'<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>',
+phone:'<path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+home:'<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/>',
+box:'<path d="M12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+tag:'<path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="7.5" cy="7.5" r="1.4"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+settings:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/>',
+chat:'<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/><path d="M8.5 11h7M8.5 14h4"/>',
+wallet:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>',
+store:'<path d="M4 10v10h16V10M3 6l1.5-3h15L21 6a3.5 3.5 0 0 1-7 0 3.5 3.5 0 0 1-7 0 3.5 3.5 0 0 1-4 0Z"/><path d="M9 20v-6h6v6"/>',
+grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
+check:'<path d="m4 12.5 5 5L20 6.5"/>',x:'<path d="M5 5l14 14M19 5L5 19"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+percent:'<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+book:'<path d="M5 3h13v18H5z"/><path d="M9 3v18"/>',shirt:'<path d="M8 4 3 8l3 3v9h12v-9l3-3-5-4a4 4 0 0 1-8 0Z"/>',
+phone2:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+laptop:'<rect x="5" y="4" width="14" height="11" rx="1"/><path d="M3 19h18l-1.5-4h-15z"/>',
+tv:'<rect x="3" y="5" width="18" height="12" rx="1"/><path d="M9 21h6"/>',
+baby:'<circle cx="12" cy="8" r="4"/><path d="M6 21c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5"/>',
+gem:'<path d="M6 3h12l3 5-9 13L3 8z"/><path d="M3 8h18M9.5 3 8 8l4 13 4-13-1.5-5"/>',
+car:'<path d="M4 16 6 8h12l2 8M4 16h16M4 16v4h2v-2h12v2h2v-4"/><circle cx="7.5" cy="13.5" r=".6"/><circle cx="16.5" cy="13.5" r=".6"/>',
+paw:'<circle cx="6" cy="9" r="1.8"/><circle cx="11" cy="5.5" r="1.8"/><circle cx="16.5" cy="7" r="1.8"/><path d="M12 11c3.2 0 5.5 2.4 5.5 5 0 1.8-1.4 3-3.2 3-1 0-1.5-.4-2.3-.4s-1.3.4-2.3.4C7.9 19 6.5 17.8 6.5 16c0-2.6 2.3-5 5.5-5Z"/>',
+tool:'<path d="M14.5 6.5a4 4 0 0 1 5.2-3.8L17 5.4l1.6 2.4 2.9-.9a4 4 0 0 1-5.3 4.6L8 19.6a2.1 2.1 0 0 1-3-3l8.1-8.1a4 4 0 0 1 1.4-2Z"/>',
+music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+drop:'<path d="M12 3s6 6.6 6 11a6 6 0 1 1-12 0c0-4.4 6-11 6-11Z"/>',
+leaf:'<path d="M5 19C5 10 12 4 20 4c0 9-5 15-13 15"/><path d="M5 19c3-6 7-9 11-11"/>',
+cup:'<path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h2a3 3 0 0 1 0 6h-2M8 3v2M12 3v2"/>',
+sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+dumbbell:'<path d="M7 8v8M4 10v4M17 8v8M20 10v4M7 12h10"/>',
+toy:'<circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3.5 9h17M3.5 15h17"/>',
+bag:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
+eye:'<path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+mega:'<path d="m3 11 14-6v14L3 13z"/><path d="M7 13v6a2 2 0 0 0 4 0v-4.5"/>'};
+function icon(name,cls){return `<svg class="ic ${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name]||ICON_PATHS.box}</svg>`}
+const CAT_ICON={'Honey':'drop','Oil & Ghee':'drop','Dates':'leaf','Spices':'sparkle','Nuts & Seeds':'leaf','Beverage':'cup','Rice':'box','Flours & Lentils':'bag','Grocery & Gourmet Food':'cart','Electronics':'tv','Mobiles & Accessories':'phone2','Computers & Laptops':'laptop','Home & Kitchen':'home','Appliances':'settings','Fashion — Men':'shirt','Fashion — Women':'shirt','Fashion — Kids':'shirt','Beauty & Personal Care':'sparkle','Health & Wellness':'heart','Baby Products':'baby','Toys & Games':'toy','Sports & Fitness':'dumbbell','Books & Stationery':'book','Bags, Shoes & Watches':'bag','Jewellery':'gem','Automotive & Bike Accessories':'car','Pet Supplies':'paw','Office Products':'list','Tools & Home Improvement':'tool','Musical Instruments':'music'};
+function catIcon(name){return icon(CAT_ICON[name]||'box','sm')}
+const TAB_ICON={dashboard:'grid',orders:'box',wishlist:'heart',wallet:'wallet',addresses:'pin',profile:'user',support:'chat',add:'plus',products:'box',earnings:'wallet',ads:'mega',store:'store',offers:'tag',categories:'grid',coupons:'percent',reviews:'sparkle',blog:'book',sellers:'store',approvals:'check',commissions:'percent',referral:'user',withdrawals:'wallet',reports:'chart',users:'user',theme:'sparkle',password:'lock'};
+function tabIcon(k){return icon(TAB_ICON[k]||'box','sm')}
+
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3400)}
+async function api(path,opts={}){
+  const r=await fetch(path,{headers:{'Content-Type':'application/json'},credentials:'same-origin',...opts,body:opts.body?JSON.stringify(opts.body):undefined});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(data.error||('Request failed '+r.status));
+  return data;
+}
+function saveCart(){localStorage.setItem('roisen_cart',JSON.stringify(cart));$('cartCount').textContent=cart.reduce((a,i)=>a+i.qty,0)}
+function doSearch(){const c=$('searchCat')?$('searchCat').value:'';location.hash='#/shop?q='+encodeURIComponent($('q').value)+(c?'&category='+encodeURIComponent(c):'')}
+function stars(r){const n=Math.round(r||0);let h='<span class="stars">';for(let i=1;i<=5;i++)h+=`<svg viewBox="0 0 24 24" fill="${i<=n?'#ffa41c':'#e3e6e6'}" stroke="#de7921" stroke-width="1"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>`;return h+'</span>'}
+function productCard(p,sponsored){
+  const off=p.sale_price?Math.round((1-p.sale_price/p.price)*100):0;
+  return `<div class="card">${sponsored?'<span class="spon">Sponsored</span>':''}
+  <img class="ph" loading="lazy" src="${esc(p.image_url)}" alt="${esc(p.title)}" onclick="${sponsored?`adClick(${p.ad_id})`:`openProduct(${p.product_id||p.id})`}">
+  <a class="ttl" onclick="openProduct(${p.product_id||p.id})">${esc(p.title)}</a>
+  <div>${stars(p.rating)} <a onclick="openProduct(${p.product_id||p.id})">${p.review_count||0}</a></div>
+  <span class="mut">by <a onclick="shopStore('${esc(p.store_name)}')">${esc(p.store_name||'')}</a></span>
+  ${off?`<div><span class="dealbadge">${off}% off</span> <span class="off">Limited time deal</span></div>`:''}
+  <div><span class="price"><sup>৳</sup>${Number(p.sale_price||p.price).toLocaleString('en-IN')}</span> ${p.sale_price?`<span class="mut">List: <span class="old">${money(p.price)}</span></span>`:''}</div>
+  <div><span class="fast"><b>✓</b> Roisen Fast</span> <span class="mut">FREE delivery over ৳1,500 · COD available</span></div>
+  <span class="mut">${p.stock!==undefined?(p.stock>0?'In stock':'Out of stock'):''}</span>
+  <div class="row"><button class="btn small grow" onclick="addCart(${p.product_id||p.id})">Add to Cart</button>
+  <button class="btn small ghost" aria-label="Add to wishlist" onclick="wish(${p.product_id||p.id})">${icon('heart','sm')}</button></div></div>`;
+}
+async function adClick(adId){try{const r=await api('/api/ads/'+adId+'/click',{method:'POST',body:{}});openProduct(r.product_id)}catch(e){toast(e.message)}}
+function shopStore(name){location.hash='#/shop?store='+encodeURIComponent(name)}
+async function addCart(id,qty=1){
+  try{const {product}=await api('/api/products/'+id);
+    const ex=cart.find(i=>i.product_id===id);
+    if(ex)ex.qty+=qty;else cart.push({product_id:id,title:product.title,price:product.effective_price,image_url:product.image_url,store_name:product.store_name,qty});
+    saveCart();toast('Added to cart: '+product.title);
+  }catch(e){toast(e.message)}
+}
+async function wish(id){if(!user){location.hash='#/login';return toast('Login to use wishlist')}try{await api('/api/my/wishlist',{method:'POST',body:{product_id:id}});toast('Saved to wishlist')}catch(e){toast(e.message)}}
+async function openProduct(id){
+  try{const {product:p,reviews,related}=await api('/api/products/'+id);
+  $('overlay').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox">
+  <div class="row"><span class="mut grow">${esc(p.category_name)} ${icon('check','sm')} Quality checked by Roisen</span><button class="btn ghost small" onclick="closeModal()">${icon('x','sm')} Close</button></div>
+  <div class="pdetail">
+  <div><img class="mainimg" src="${esc(p.image_url)}" alt="${esc(p.title)}">
+  <p class="mut" style="text-align:center">Roll over image to zoom · Seller uploaded / catalogue photo</p></div>
+  <div><h2 style="margin:0 0 6px;font-size:24px;font-weight:500">${esc(p.title)}</h2>
+  <div>Store: <a onclick="closeModal();shopStore('${esc(p.store_name)}')">${esc(p.store_name)}</a></div>
+  <div style="margin:6px 0">${stars(p.rating)} <b>${p.rating}</b> <a>${p.review_count} ratings</a> <span class="mut">| ${p.sold_count}+ bought</span></div>
+  <hr style="border:0;border-top:1px solid var(--line)">
+  ${p.discount_percent?`<div><span class="off" style="font-size:26px">-${p.discount_percent}%</span> <span class="price"><sup>৳</sup>${Number(p.effective_price).toLocaleString('en-IN')}</span></div>
+  <div class="mut">List Price: <span class="old">${money(p.price)}</span></div>`:`<div><span class="price"><sup>৳</sup>${Number(p.effective_price).toLocaleString('en-IN')}</span></div>`}
+  <p><span class="fast"><b>✓</b> Roisen Fast</span> <span class="mut">FREE delivery on orders over ৳1,500</span></p>
+  <h3>About this item</h3><p>${esc(p.description||'')}</p>
+  <table><tr><th>Brand / Store</th><td>${esc(p.brand||p.store_name)}</td></tr>
+  <tr><th>Category</th><td>${esc(p.category_name)}</td></tr>
+  <tr><th>Stock</th><td>${p.stock>0?p.stock+' available':'Out of stock'}</td></tr>
+  <tr><th>Payment</th><td>Cash on Delivery · bKash · Nagad · Rocket</td></tr>
+  <tr><th>Returns</th><td>Easy return via Roisen support</td></tr></table>
+  <h3>Customer reviews</h3>${reviews.length?reviews.map(r=>`<p>${stars(r.rating)} <b>${esc(r.name||'Verified Buyer')}</b><br>${esc(r.body||'')}</p>`).join(''):'<p class="mut">No reviews yet.</p>'}
+  <h3>Write a review</h3><select id="revRating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+  <textarea id="revBody" placeholder="Your review"></textarea><button class="btn small" onclick="postReview(${p.id})">Submit review</button>
+  </div>
+  <div class="buybox"><span class="price"><sup>৳</sup>${Number(p.effective_price).toLocaleString('en-IN')}</span>
+  <span>${icon('truck','sm')} <b>FREE delivery</b> over ৳1,500<br><span class="mut">Dhaka ৳90 · Outside Dhaka ৳130</span></span>
+  <span>${icon('pin','sm')} Deliver to <b>Bangladesh</b></span>
+  ${p.stock>0?'<b style="color:#067d62;font-size:17px">In Stock</b>':'<b style="color:var(--red);font-size:17px">Out of Stock</b>'}
+  <label>Quantity</label><select id="buyQty">${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join('')}</select>
+  <button class="btn" onclick="addCart(${p.id},Number($('buyQty').value))">Add to Cart</button>
+  <button class="btn green" onclick="addCart(${p.id},Number($('buyQty').value)).then(()=>{closeModal();location.hash='#/cart'})">Buy Now</button>
+  <span class="mut">${icon('lock','sm')} Secure transaction<br>${icon('truck','sm')} Ships from Roisen<br>${icon('store','sm')} Sold by ${esc(p.store_name)}<br>${icon('returns','sm')} Returnable via support</span>
+  <button class="btn ghost" onclick="wish(${p.id})">${icon('heart','sm')} Add to List</button></div>
+  </div>
+  <h3>Products related to this item</h3><div class="grid">${related.map(x=>productCard(x)).join('')||'<p class="mut">No related products yet.</p>'}</div>
+  </div></div>`;
+  }catch(e){toast(e.message)}
+}
+function closeModal(){$('overlay').innerHTML=''}
+async function postReview(id){if(!user){closeModal();location.hash='#/login';return}try{await api('/api/reviews',{method:'POST',body:{product_id:id,rating:$('revRating').value,body:$('revBody').value}});toast('Review posted');openProduct(id)}catch(e){toast(e.message)}}
+
+async function viewHome(){
+  const [{products},{sponsored},{posts}]=await Promise.all([api('/api/products?sort=bestselling'),api('/api/sponsored'),api('/api/blog')]);
+  const deals=[...products].filter(p=>p.sale_price).sort((a,b)=>(1-b.sale_price/b.price)-(1-a.sale_price/a.price));
+  const byCat=n=>products.find(p=>p.category_name===n)||products[0];
+  const quad=names=>names.map(n=>{const p=byCat(n);return `<a href="#/shop?category=${encodeURIComponent(n)}"><img src="${esc(p?p.image_url:'')}"><span>${catIcon(n)} ${esc(n)}</span></a>`}).join('');
+  const hcard=(title,names,link)=>`<div class="hcard"><h3>${title}</h3><div class="quad">${quad(names)}</div><a href="${link}">See more</a></div>`;
+  $('app').innerHTML=`
+  <section class="hero"><h1>Pure &amp; organic food — now a full marketplace</h1>
+  <p>Roisen's trusted food categories, plus electronics, fashion, home, beauty and 30 categories from verified sellers across Bangladesh.</p>
+  <div class="row"><a class="btn" href="#/shop">Shop all products</a><a class="btn ghost" href="#/sellercentral">Become a Seller</a></div></section>
+  <div class="homecards">
+  ${hcard('Shop Roisen originals',['Honey','Oil & Ghee','Dates','Spices'],'#/shop?category=Honey')}
+  ${hcard('Electronics & gadgets',['Electronics','Mobiles & Accessories','Computers & Laptops','Appliances'],'#/shop?category=Electronics')}
+  ${hcard('Fashion & beauty',['Fashion — Women','Fashion — Men','Beauty & Personal Care','Bags, Shoes & Watches'],'#/shop?category='+encodeURIComponent('Fashion — Women'))}
+  <div class="hcard"><h3>Deals &amp; promotions</h3>${deals[0]?`<img src="${esc(deals[0].image_url)}" onclick="openProduct(${deals[0].id})">
+  <p><span class="dealbadge">Up to ${Math.round((1-deals[0].sale_price/deals[0].price)*100)}% off</span> <b class="off">Limited time deal</b><br>${esc(deals[0].title)}</p>`:''}
+  <a href="#/shop?sort=bestselling">See all deals</a></div>
+  </div>
+  <div class="trust">
+  <div>${icon('truck','lg')}<span><b>Fast delivery</b><br><span class="mut">All over Bangladesh</span></span></div>
+  <div>${icon('shield','lg')}<span><b>Quality checked</b><br><span class="mut">Verified sellers only</span></span></div>
+  <div>${icon('wallet','lg')}<span><b>COD + bKash/Nagad</b><br><span class="mut">Pay your way</span></span></div>
+  <div>${icon('returns','lg')}<span><b>Easy returns</b><br><span class="mut">Via Roisen support</span></span></div></div>
+  <section class="section"><h2>Today's Deals</h2><div class="grid">${deals.slice(0,8).map(p=>productCard(p)).join('')}</div></section>
+  <section class="section"><h2>Shop by category — all 30 categories</h2>
+  <div class="tiles">${categories.map(c=>`<a class="tile" href="#/shop?category=${encodeURIComponent(c.name)}"><img loading="lazy" src="${esc(c.image_url)}"><br>${catIcon(c.name)} ${esc(c.name)}${c.is_existing?'<br><span class="mut">Roisen original</span>':''}</a>`).join('')}</div></section>
+  ${sponsored.length?`<section class="section"><h2>Sponsored Products</h2><div class="grid">${sponsored.map(p=>productCard(p,true)).join('')}</div></section>`:''}
+  <section class="section"><h2>Best Sellers in Bangladesh</h2><div class="grid">${products.slice(0,24).map(p=>productCard(p)).join('')}</div></section>
+  <section class="section"><h2>From the Roisen Blog</h2>${posts.map(p=>`<p><b>${esc(p.title)}</b><br>${esc(p.body||'')}</p>`).join('')}</section>`;
+}
+async function viewShop(params){
+  const cat=params.get('category')||'',q=params.get('q')||'',store=params.get('store')||'',sort=params.get('sort')||'smart';
+  const qs=new URLSearchParams({sort});if(cat)qs.set('category',cat);if(q)qs.set('q',q);if(store)qs.set('store',store);
+  const {products}=await api('/api/products?'+qs);
+  $('app').innerHTML=`<div class="shopwrap">
+  <aside class="filters"><h3 style="margin:0 0 8px">Department</h3>
+  <a class="${!cat?'on':''}" href="#/shop">${icon('grid','sm')} All Departments</a>
+  ${categories.map(c=>`<a class="${cat===c.name?'on':''}" href="#/shop?category=${encodeURIComponent(c.name)}">${catIcon(c.name)} ${esc(c.name)}</a>`).join('')}
+  <h3>Delivery</h3><p class="mut">${icon('truck','sm')} FREE delivery over ৳1,500<br>${icon('wallet','sm')} Cash on Delivery available</p></aside>
+  <section><div class="panel" style="margin:14px 0"><span class="mut">${products.length} results</span>
+  <h2 style="margin:2px 0">${esc(store||cat||(q?'“'+q+'”':'All Products'))}</h2>
+  <div class="row"><label>Sort by:</label><select style="max-width:250px;margin:0" onchange="location.hash='#/shop?category=${encodeURIComponent(cat)}&q=${encodeURIComponent(q)}&store=${encodeURIComponent(store)}&sort='+this.value">
+  ${[['smart','Featured'],['bestselling','Best selling'],['price_low','Price: low to high'],['price_high','Price: high to low'],['rating','Avg. customer review']].map(([v,l])=>`<option value="${v}" ${sort===v?'selected':''}>${l}</option>`).join('')}</select></div></div>
+  <div class="grid">${products.length?products.map(p=>productCard(p)).join(''):'<div class="panel">No products found. Sellers can add products from Seller Central.</div>'}</div>
+  <section class="section" style="margin-top:18px"><h2>Shop all 30 categories</h2><div class="tiles">
+  ${categories.map(c=>`<a class="tile" href="#/shop?category=${encodeURIComponent(c.name)}"><img loading="lazy" src="${esc(c.image_url)}"><br>${catIcon(c.name)} ${esc(c.name)}</a>`).join('')}</div></section>
+  </section></div>`;
+}
+function viewCart(){
+  if(!cart.length){$('app').innerHTML='<div class="panel"><h2>Your cart is empty</h2><a class="btn" href="#/shop">Continue shopping</a></div>';return}
+  const byStore={};cart.forEach(i=>(byStore[i.store_name]=byStore[i.store_name]||[]).push(i));
+  const subtotal=cart.reduce((a,i)=>a+i.price*i.qty,0);
+  $('app').innerHTML=`<h2>${icon('cart')} Shopping Cart</h2>${Object.entries(byStore).map(([store,items])=>`<div class="panel"><b>Seller: ${esc(store)}</b>
+  ${items.map(i=>`<div class="row" style="border-bottom:1px solid #eee;padding:8px 0"><img src="${esc(i.image_url)}" width="64" height="64" style="object-fit:cover;border-radius:8px">
+  <span class="grow"><b>${esc(i.title)}</b><br>${money(i.price)}</span>
+  <button class="btn ghost small" onclick="qty(${i.product_id},-1)">−</button><b>${i.qty}</b><button class="btn ghost small" onclick="qty(${i.product_id},1)">+</button>
+  <b>${money(i.price*i.qty)}</b><button class="btn red small" onclick="removeItem(${i.product_id})">Remove</button></div>`).join('')}</div>`).join('')}
+  <div class="panel"><h3>Subtotal: ${money(subtotal)}</h3><p class="mut">Delivery and coupon calculated at checkout. Multi-seller orders split into seller suborders automatically.</p>
+  <a class="btn" href="#/checkout">Proceed to Checkout</a></div>`;
+}
+function qty(id,d){const i=cart.find(x=>x.product_id===id);if(i){i.qty+=d;if(i.qty<1)cart=cart.filter(x=>x.product_id!==id)}saveCart();viewCart()}
+function removeItem(id){cart=cart.filter(x=>x.product_id!==id);saveCart();viewCart()}
+function viewCheckout(){
+  if(!cart.length)return viewCart();
+  const subtotal=cart.reduce((a,i)=>a+i.price*i.qty,0);
+  $('app').innerHTML=`<div class="form" style="max-width:680px"><h2>Checkout ${user?'':' (Guest checkout available)'}</h2>
+  <p>Subtotal <b>${money(subtotal)}</b> · Delivery Dhaka ৳90 / Outside ৳130</p>
+  <label>Full name</label><input id="co_name" value="${esc(user?user.name:'')}">
+  <label>Mobile number</label><input id="co_phone" value="${esc(user?user.phone||'':'')}" placeholder="01XXXXXXXXX">
+  <label>Full delivery address</label><textarea id="co_address"></textarea>
+  <label>Delivery area</label><select id="co_area"><option value="inside_dhaka">Inside Dhaka (৳90)</option><option value="outside_dhaka">Outside Dhaka (৳130)</option></select>
+  <label>Payment method</label><select id="co_pay" onchange="$('txnWrap').style.display=this.value==='COD'?'none':'block'">
+  <option>COD</option><option>bKash</option><option>Nagad</option><option>Rocket</option></select>
+  <div id="txnWrap" style="display:none"><label>Transaction ID (send money first, then enter TrxID)</label><input id="co_txn"></div>
+  <label>Coupon code (try ROISEN10)</label><input id="co_coupon">
+  <label>Referral code (optional)</label><input id="co_ref" value="${esc(new URLSearchParams(location.search).get('ref')||'')}">
+  <button class="btn" style="width:100%" onclick="placeOrder(this)">Place Order</button></div>`;
+}
+async function placeOrder(btn){
+  btn.disabled=true;
+  try{const r=await api('/api/orders',{method:'POST',body:{items:cart.map(i=>({product_id:i.product_id,qty:i.qty})),
+    customer_name:$('co_name').value,phone:$('co_phone').value,address:$('co_address').value,area:$('co_area').value,
+    payment_method:$('co_pay').value,txn_id:$('co_txn').value,coupon_code:$('co_coupon').value,referral_code:$('co_ref').value}});
+  cart=[];saveCart();
+  $('app').innerHTML=`<div class="panel"><h2>Order placed! Order #${r.order.id}</h2>
+  <p>Subtotal ${money(r.order.subtotal)} · Discount −${money(r.order.discount)} · Delivery ${money(r.order.delivery_charge)} · <b>Total ${money(r.order.total)}</b> (${esc(r.order.payment_method)})</p>
+  <h3>Seller suborders</h3>${r.suborders.map(s=>`<p>Suborder #${s.id} — ${esc(s.store_name)}: ${money(s.subtotal)} <span class="pill">${esc(s.status)}</span></p>`).join('')}
+  ${user?'<a class="btn" href="#/account">Track in My Account</a>':'<a class="btn" href="#/register">Create account to track orders</a>'} <a class="btn ghost" href="#/shop">Continue shopping</a></div>`;
+  }catch(e){toast(e.message);btn.disabled=false}
+}
+/* ---------- auth ---------- */
+function viewLogin(){$('app').innerHTML=`<div class="form"><h2>Login to Roisen</h2>
+<label>Email</label><input id="li_email" type="email"><label>Password</label><input id="li_pw" type="password">
+<button class="btn" style="width:100%" onclick="doLogin()">Login</button>
+<p class="mut">New customer? <a href="#/register"><u>Create account</u></a> · Seller? <a href="#/sell-register"><u>Register as seller</u></a></p></div>`}
+async function doLogin(){try{const r=await api('/api/auth/login',{method:'POST',body:{email:$('li_email').value,password:$('li_pw').value}});
+user=r.user;await refreshMe();toast('Welcome, '+user.name);
+location.hash=user.role==='admin'?'#/admin':user.role==='seller'?'#/sellercentral':'#/account';}catch(e){toast(e.message)}}
+function viewRegister(){$('app').innerHTML=`<div class="form"><h2>Create Customer Account</h2>
+<label>Full name</label><input id="rg_name"><label>Email</label><input id="rg_email" type="email">
+<label>Mobile number</label><input id="rg_phone"><label>Password</label><input id="rg_pw" type="password">
+<label>Confirm password</label><input id="rg_pw2" type="password">
+<button class="btn" style="width:100%" onclick="doRegister()">Create Account</button>
+<p class="mut">Guest checkout stays available without an account.</p></div>`}
+async function doRegister(){if($('rg_pw').value!==$('rg_pw2').value)return toast('Passwords do not match');
+try{const r=await api('/api/auth/register',{method:'POST',body:{name:$('rg_name').value,email:$('rg_email').value,phone:$('rg_phone').value,password:$('rg_pw').value}});
+user=r.user;await refreshMe();toast('Account created! Your referral code: '+user.referral_code);location.hash='#/account';}catch(e){toast(e.message)}}
+function viewSellRegister(){$('app').innerHTML=`<div class="form"><h2>Sell on Roisen — Seller Registration</h2>
+<p class="mut">Your seller account needs Super Admin approval before you can list products.</p>
+<label>Seller full name</label><input id="sr_name"><label>Business / store name</label><input id="sr_biz">
+<label>Email</label><input id="sr_email" type="email"><label>Mobile</label><input id="sr_phone">
+<label>Business address</label><textarea id="sr_addr"></textarea>
+<label>Payout method</label><select id="sr_method"><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Bank Transfer</option></select>
+<label>Payout number / account</label><input id="sr_number"><label>Account holder name</label><input id="sr_holder">
+<label>Password</label><input id="sr_pw" type="password">
+<button class="btn" style="width:100%" onclick="doSellRegister()">Submit Seller Application</button></div>`}
+async function doSellRegister(){try{const r=await api('/api/auth/register-seller',{method:'POST',body:{name:$('sr_name').value,email:$('sr_email').value,phone:$('sr_phone').value,password:$('sr_pw').value,business_name:$('sr_biz').value,address:$('sr_addr').value,payout_method:$('sr_method').value,payout_number:$('sr_number').value,payout_name:$('sr_holder').value}});
+user=r.user;await refreshMe();toast('Seller application submitted — pending admin approval');location.hash='#/sellercentral';}catch(e){toast(e.message)}}
+async function logout(){await api('/api/auth/logout',{method:'POST',body:{}});user=null;seller=null;$('navHello').textContent='Hello, sign in';location.hash='#/';toast('Logged out')}
+async function refreshMe(){try{const r=await api('/api/auth/me');user=r.user;seller=r.seller;$('navHello').textContent=user?('Hello, '+user.name.split(' ')[0]):'Hello, sign in'}catch{user=null}}
+
+/* ---------- customer account ---------- */
+async function viewAccount(){
+  if(!user)return viewLogin();
+  if(user.role==='seller')return viewSeller();
+  if(user.role==='admin')return viewAdmin();
+  const tabs=[['dashboard','Dashboard'],['orders','My Orders'],['wishlist','Wishlist'],['wallet','Wallet & Referral'],['addresses','Addresses'],['profile','Profile'],['support','Support Chat']];
+  $('app').innerHTML=`<h2>My Account — ${esc(user.name)}</h2><div class="layout">
+  <aside class="side">${tabs.map(([k,l])=>`<a class="${accountTab===k?'on':''}" onclick="accountTab='${k}';viewAccount()">${tabIcon(k)}${l}</a>`).join('')}
+  <a onclick="logout()">${icon('logout','sm')}Logout</a></aside><section id="accBody">Loading…</section></div>`;
+  const b=$('accBody');
+  try{
+    if(accountTab==='orders'||accountTab==='dashboard'){
+      const {orders}=await api('/api/my/orders');
+      const stats=`<div class="stats"><div class="stat"><b>${orders.length}</b>Total orders</div>
+      <div class="stat"><b>${orders.filter(o=>o.status==='pending').length}</b>Pending</div>
+      <div class="stat"><b>${orders.filter(o=>o.status==='delivered').length}</b>Delivered</div>
+      <div class="stat"><b>${money(orders.reduce((a,o)=>a+o.total,0))}</b>Total spending</div></div>`;
+      b.innerHTML=(accountTab==='dashboard'?stats+'<h3>Recent orders</h3>':'')+(orders.length?orders.map(o=>`<div class="panel">
+      <b>Order #${o.id}</b> <span class="pill">${esc(o.status)}</span> · ${money(o.total)} · ${esc(o.payment_method)} · ${esc(o.created_at)}
+      ${o.items.map(i=>`<div class="mut">${esc(i.title)} × ${i.qty} — ${money(i.price*i.qty)}</div>`).join('')}
+      ${o.suborders.map(s=>`<div class="mut">↳ ${esc(s.store_name)} suborder #${s.id}: <span class="pill">${esc(s.status)}</span></div>`).join('')}
+      ${o.status==='pending'?`<button class="btn red small" onclick="cancelOrder(${o.id})">Cancel order</button>`:''}</div>`).join(''):'<div class="panel">No orders yet.</div>');
+    }else if(accountTab==='wishlist'){
+      const {products}=await api('/api/my/wishlist');
+      b.innerHTML=products.length?`<div class="grid">${products.map(p=>productCard(p)).join('')}</div>`:'<div class="panel">Wishlist is empty.</div>';
+    }else if(accountTab==='wallet'){
+      const w=await api('/api/my/wallet');
+      const link=location.origin+'/?ref='+w.referral_code;
+      b.innerHTML=`<div class="stats"><div class="stat"><b>${money(w.balance)}</b>Wallet balance</div>
+      <div class="stat"><b>${esc(w.referral_code)}</b>Referral code</div></div>
+      <div class="panel"><h3>Referral &amp; Affiliate</h3><p>Share your link. Rewards: order ≤৳1,000 → ৳20 · ≤৳2,000 → ৳50 · ≤৳5,000 → ৳100 (admin configurable). Reward approves after delivery.</p>
+      <input id="refLink" readonly value="${esc(link)}"><button class="btn small" onclick="navigator.clipboard.writeText($('refLink').value);toast('Referral link copied')">Copy referral link</button>
+      <h4>Rewards</h4>${w.referral_rewards.length?w.referral_rewards.map(r=>`<p>Order #${r.order_id}: ${money(r.amount)} <span class="pill">${esc(r.status)}</span></p>`).join(''):'<p class="mut">No referral rewards yet.</p>'}
+      <h4>Wallet transactions</h4>${w.transactions.map(t=>`<p>${esc(t.type)}: ${money(t.amount)} <span class="mut">${esc(t.note||'')} ${esc(t.created_at)}</span></p>`).join('')||'<p class="mut">None</p>'}
+      <h4>Notifications</h4>${w.notifications.map(n=>`<p><b>${esc(n.title)}</b> ${esc(n.body||'')}</p>`).join('')||'<p class="mut">None</p>'}</div>`;
+    }else if(accountTab==='addresses'){
+      const {addresses}=await api('/api/my/addresses');
+      b.innerHTML=`<div class="panel">${addresses.map(a=>`<p><b>${esc(a.label)}</b>: ${esc(a.address)} (${esc(a.area)})</p>`).join('')||'<p class="mut">No saved address.</p>'}
+      <label>Label</label><input id="ad_label" value="Home"><label>Address</label><textarea id="ad_addr"></textarea>
+      <label>Area</label><select id="ad_area"><option value="inside_dhaka">Inside Dhaka</option><option value="outside_dhaka">Outside Dhaka</option></select>
+      <button class="btn" onclick="saveAddress()">Save address</button></div>`;
+    }else if(accountTab==='profile'){
+      b.innerHTML=`<div class="panel"><label>Name</label><input id="pf_name" value="${esc(user.name)}">
+      <label>Phone</label><input id="pf_phone" value="${esc(user.phone||'')}"><label>Email</label><input value="${esc(user.email)}" disabled>
+      <button class="btn" onclick="saveProfile()">Save profile</button><h3>Change password</h3>
+      <label>Current password</label><input id="pw_cur" type="password"><label>New password</label><input id="pw_new" type="password">
+      <button class="btn green" onclick="changePw()">Change password</button></div>`;
+    }else if(accountTab==='support'){ b.innerHTML=chatHtml(); loadChat(); }
+  }catch(e){b.innerHTML='<div class="panel">'+esc(e.message)+'</div>'}
+}
+async function cancelOrder(id){if(!confirm('Cancel this order?'))return;try{await api('/api/my/orders/'+id+'/cancel',{method:'POST',body:{}});toast('Order cancelled');viewAccount()}catch(e){toast(e.message)}}
+async function saveAddress(){try{await api('/api/my/addresses',{method:'POST',body:{label:$('ad_label').value,address:$('ad_addr').value,area:$('ad_area').value}});toast('Address saved');viewAccount()}catch(e){toast(e.message)}}
+async function saveProfile(){try{await api('/api/my/profile',{method:'PATCH',body:{name:$('pf_name').value,phone:$('pf_phone').value}});await refreshMe();toast('Profile saved')}catch(e){toast(e.message)}}
+async function changePw(){try{await api('/api/auth/change-password',{method:'POST',body:{current_password:$('pw_cur').value,new_password:$('pw_new').value}});toast('Password changed')}catch(e){toast(e.message)}}
+function chatHtml(){return `<div class="panel"><h3>Support Chat with Roisen</h3><div class="chatbox" id="chatBox">Loading…</div>
+<div class="row" style="margin-top:10px"><input id="chatInput" class="grow" placeholder="Type message…" onkeydown="if(event.key==='Enter')sendChat()">
+<button class="btn" onclick="sendChat()">Send</button><button class="btn ghost" onclick="loadChat()">Refresh</button></div></div>`}
+async function loadChat(){try{const {messages}=await api('/api/support');
+$('chatBox').innerHTML=messages.length?messages.map(m=>`<div class="msg ${m.sender_id===user.id?'me':''}"><b>${m.sender_role==='admin'?'Roisen Support':esc(user.name)}</b><br>${esc(m.body)}<br><span class="mut">${esc(m.created_at)}</span></div>`).join(''):'<p class="mut">No messages yet. Say hello!</p>';
+$('chatBox').scrollTop=99999}catch(e){toast(e.message)}}
+async function sendChat(){const v=$('chatInput').value.trim();if(!v)return;try{await api('/api/support',{method:'POST',body:{body:v}});$('chatInput').value='';loadChat()}catch(e){toast(e.message)}}
+
+/* ---------- Seller Central ---------- */
+async function viewSeller(){
+  if(!user){$('app').innerHTML=`<div class="hero"><h1>Roisen Seller Central</h1><p>Sell to customers all over Bangladesh. Roisen commission 20%, you keep 80%.</p>
+  <div class="row"><a class="btn" href="#/sell-register">Register as Seller</a><a class="btn ghost" href="#/login">Seller Login</a></div></div>`;return}
+  if(user.role!=='seller'){$('app').innerHTML='<div class="panel"><h2>Seller Central</h2><p>You are logged in as '+esc(user.role)+'.</p><a class="btn" href="#/sell-register">Create seller account</a> <button class="btn ghost" onclick="logout()">Logout</button></div>';return}
+  await refreshMe();
+  const tabs=[['dashboard','Dashboard'],['add','Add New Product'],['products','Manage Products'],['orders','My Orders'],['earnings','Payments & Earnings'],['ads','Roisen Ad Center'],['support','Support Chat'],['store','Store Profile']];
+  $('app').innerHTML=`<h2>Seller Central — ${esc(seller?seller.business_name:'')}</h2>
+  ${seller&&seller.status!=='approved'?`<div class="panel" style="border-color:#f59e0b"><b>Account status: ${esc(seller.status)}</b> — ${seller.status==='pending'?'waiting for Super Admin approval. You can prepare, but products can be listed after approval.':'contact Roisen support.'}</div>`:''}
+  <div class="layout"><aside class="side">${tabs.map(([k,l])=>`<a class="${sellerTab===k?'on':''}" onclick="sellerTab='${k}';viewSeller()">${tabIcon(k)}${l}</a>`).join('')}
+  <a href="#/">${icon('store','sm')}View shop</a><a onclick="logout()">${icon('logout','sm')}Logout</a></aside><section id="sellerBody">Loading…</section></div>`;
+  const b=$('sellerBody');
+  try{
+    if(sellerTab==='dashboard'){
+      const d=await api('/api/seller/dashboard');const s=d.stats;
+      b.innerHTML=`<div class="stats">
+      <div class="stat"><b>${money(s.total_sales)}</b>Total delivered sales</div><div class="stat"><b>${s.total_orders}</b>Total orders</div>
+      <div class="stat"><b>${s.pending_orders}</b>Pending orders</div><div class="stat"><b>${s.delivered_orders}</b>Delivered</div>
+      <div class="stat"><b>${s.active_products}/${s.total_products}</b>Active / total products</div>
+      <div class="stat"><b>${money(s.commission_total)}</b>Roisen commission (20%)</div>
+      <div class="stat"><b>${money(s.net_earnings)}</b>Net earnings</div><div class="stat"><b>${money(s.wallet_balance)}</b>Available balance</div>
+      <div class="stat"><b>${money(s.ad_balance)}</b>Ad wallet</div></div>`;
+    }else if(sellerTab==='add'){
+      b.innerHTML=`<div class="panel"><h3>Add New Product</h3><p class="mut">Product goes to admin approval first. After approval it appears live on Roisen.</p>
+      <label>Product title</label><input id="np_title"><label>Category (all 30 categories)</label>
+      <select id="np_cat">${categories.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>
+      <label>Brand</label><input id="np_brand"><label>Description</label><textarea id="np_desc"></textarea>
+      <label>Regular price (৳)</label><input id="np_price" type="number"><label>Sale price (৳, optional)</label><input id="np_sale" type="number">
+      <label>Stock quantity</label><input id="np_stock" type="number" value="10">
+      <label>Product image (jpg/png/webp, max 3MB)</label><input id="np_file" type="file" accept="image/*" onchange="previewUpload(this,'np_preview')">
+      <img id="np_preview" style="max-width:220px;border-radius:12px;display:none">
+      <button class="btn" onclick="addProduct(this)">Submit for Admin Approval</button></div>`;
+    }else if(sellerTab==='products'){
+      const {products}=await api('/api/seller/products');
+      b.innerHTML=`<div class="panel"><table><tr><th>Image</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Action</th></tr>
+      ${products.map(p=>`<tr><td><img src="${esc(p.image_url)}" width="54" height="54" style="object-fit:cover;border-radius:8px"></td>
+      <td><b>${esc(p.title)}</b><br><span class="mut">Sold ${p.sold_count} · Views ${p.views}</span></td><td>${esc(p.category_name)}</td>
+      <td>${money(p.effective_price)}</td><td>${p.stock}</td><td><span class="pill">${esc(p.status)}</span></td>
+      <td>${p.status==='approved'?`<button class="btn small ghost" onclick="sellerProductStatus(${p.id},'paused')">Pause</button>`:p.status==='paused'?`<button class="btn small" onclick="sellerProductStatus(${p.id},'approved')">Resume</button>`:''}</td></tr>`).join('')||'<tr><td colspan="7">No products yet.</td></tr>'}</table></div>`;
+    }else if(sellerTab==='orders'){
+      const {suborders}=await api('/api/seller/suborders');
+      b.innerHTML=suborders.length?suborders.map(s=>`<div class="panel"><b>Suborder #${s.id}</b> (Order #${s.order_id}) <span class="pill">${esc(s.status)}</span>
+      <br>Customer: <b>${esc(s.customer_name)}</b> · ${esc(s.phone)}<br><span class="mut">${esc(s.address)} · ${esc(s.area)} · ${esc(s.payment_method)} ${s.txn_id?'TrxID '+esc(s.txn_id):''}</span>
+      ${s.items.map(i=>`<div>${esc(i.title)} × ${i.qty} — ${money(i.price*i.qty)}</div>`).join('')}
+      <p>Subtotal ${money(s.subtotal)} − Roisen commission ${money(s.commission)} = <b>You get ${money(s.seller_net)}</b></p>
+      <div class="row"><select id="so_${s.id}" style="max-width:220px">${['accepted','processing','ready_to_ship','shipped','delivered','cancelled','returned'].map(x=>`<option ${s.status===x?'selected':''}>${x}</option>`).join('')}</select>
+      <button class="btn small" onclick="suborderStatus(${s.id})">Update status</button></div></div>`).join(''):'<div class="panel">No orders yet.</div>';
+    }else if(sellerTab==='earnings'){
+      const e=await api('/api/seller/earnings');
+      b.innerHTML=`<div class="stats"><div class="stat"><b>${money(e.wallet_balance)}</b>Available balance</div>
+      <div class="stat"><b>${e.commission_percent}%</b>Roisen commission</div></div>
+      <div class="panel"><h3>Request withdrawal</h3><label>Amount (৳)</label><input id="wd_amt" type="number">
+      <label>Method</label><select id="wd_method"><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Bank Transfer</option></select>
+      <label>Number / account</label><input id="wd_num" value="${esc(seller.payout_number||'')}">
+      <button class="btn" onclick="requestWithdrawal()">Submit withdrawal request</button>
+      <h4>Withdrawals</h4>${e.withdrawals.map(w=>`<p>${money(w.amount)} via ${esc(w.method)} <span class="pill">${esc(w.status)}</span></p>`).join('')||'<p class="mut">None</p>'}
+      <h4>Ledger</h4>${e.transactions.map(t=>`<p>${esc(t.type)}: ${money(t.amount)} <span class="mut">${esc(t.note||'')}</span></p>`).join('')||'<p class="mut">No transactions yet. Delivered orders credit here.</p>'}</div>`;
+    }else if(sellerTab==='ads'){
+      const a=await api('/api/seller/ads');const {products}=await api('/api/seller/products');
+      const approved=products.filter(p=>p.status==='approved');
+      b.innerHTML=`<div class="stats"><div class="stat"><b>${money(a.ad_balance)}</b>Ad wallet balance</div>
+      <div class="stat"><b>${a.campaigns.reduce((x,c)=>x+c.impressions,0)}</b>Impressions</div>
+      <div class="stat"><b>${a.campaigns.reduce((x,c)=>x+c.clicks,0)}</b>Clicks</div>
+      <div class="stat"><b>${money(a.campaigns.reduce((x,c)=>x+c.spent,0))}</b>Ad spend</div></div>
+      <div class="panel"><h3>Add ad funds</h3><p class="mut">Send bKash/Nagad/Rocket, enter TrxID. Admin verifies, then balance credits.</p>
+      <label>Amount</label><input id="ad_amt" type="number"><label>Method</label><select id="ad_method"><option>bKash</option><option>Nagad</option><option>Rocket</option></select>
+      <label>Transaction ID</label><input id="ad_txn"><button class="btn" onclick="adTopup()">Submit top-up</button></div>
+      <div class="panel"><h3>Create Sponsored Campaign</h3>
+      <label>Product</label><select id="camp_product">${approved.map(p=>`<option value="${p.id}">${esc(p.title)}</option>`).join('')}</select>
+      <label>Campaign name</label><input id="camp_name"><label>Placement</label><select id="camp_place"><option value="search">Search results</option><option value="homepage">Homepage</option><option value="category">Category page</option></select>
+      <label>Bidding</label><select id="camp_type"><option>CPC</option><option>CPM</option></select>
+      <label>Bid (৳ per click / per 1000 impressions)</label><input id="camp_bid" type="number" value="10">
+      <label>Daily budget (৳)</label><input id="camp_budget" type="number" value="200">
+      <button class="btn" onclick="createCampaign()">Submit campaign for approval</button>
+      <p class="mut">Ranking: bid 25% · product quality 25% · relevance 20% · performance 15% · seller trust 10% · creative 5%. Highest bid does not always win.</p></div>
+      <div class="panel"><h3>My campaigns</h3>${a.campaigns.map(c=>`<p><img src="${esc(c.image_url)}" width="42" height="42" style="object-fit:cover;border-radius:7px;vertical-align:middle">
+      <b>${esc(c.name)}</b> — ${esc(c.product_title)} <span class="pill">${esc(c.status)}</span><br>
+      <span class="mut">${c.bid_type} bid ${money(c.bid)} · Impressions ${c.impressions} · Clicks ${c.clicks} · Spend ${money(c.spent)}</span>
+      ${c.status==='active'?`<button class="btn small ghost" onclick="campaignStatus(${c.id},'paused')">Pause</button>`:c.status==='paused'?`<button class="btn small" onclick="campaignStatus(${c.id},'active')">Resume</button>`:''}</p>`).join('')||'<p class="mut">No campaigns yet.</p>'}</div>`;
+    }else if(sellerTab==='support'){b.innerHTML=chatHtml();loadChat()}
+    else if(sellerTab==='store'){
+      b.innerHTML=`<div class="panel"><h3>Store Profile &amp; Payout</h3>
+      <label>Business name</label><input id="st_biz" value="${esc(seller.business_name)}">
+      <label>Business address</label><textarea id="st_addr">${esc(seller.address||'')}</textarea>
+      <label>Payout method</label><select id="st_method">${['bKash','Nagad','Rocket','Bank Transfer'].map(x=>`<option ${seller.payout_method===x?'selected':''}>${x}</option>`).join('')}</select>
+      <label>Payout number</label><input id="st_num" value="${esc(seller.payout_number||'')}">
+      <label>Account holder</label><input id="st_holder" value="${esc(seller.payout_name||'')}">
+      <button class="btn" onclick="saveStore()">Save</button></div>`;
+    }
+  }catch(e){b.innerHTML='<div class="panel">'+esc(e.message)+'</div>'}
+}
+let pendingUploadUrl='';
+function previewUpload(input,imgId){const f=input.files[0];if(!f)return;const r=new FileReader();
+r.onload=()=>{const img=$(imgId);img.src=r.result;img.style.display='block';pendingUploadData={mime:f.type,data:r.result}};r.readAsDataURL(f)}
+let pendingUploadData=null;
+async function uploadPending(){if(!pendingUploadData)return '';const r=await api('/api/upload',{method:'POST',body:{mime:pendingUploadData.mime,data_base64:pendingUploadData.data}});pendingUploadData=null;return r.url}
+async function addProduct(btn){btn.disabled=true;try{const url=await uploadPending();
+const r=await api('/api/seller/products',{method:'POST',body:{title:$('np_title').value,category_id:$('np_cat').value,brand:$('np_brand').value,description:$('np_desc').value,price:$('np_price').value,sale_price:$('np_sale').value,stock:$('np_stock').value,image_url:url}});
+toast('Product submitted — pending admin approval');sellerTab='products';viewSeller()}catch(e){toast(e.message);btn.disabled=false}}
+async function sellerProductStatus(id,status){try{await api('/api/seller/products/'+id,{method:'PATCH',body:{status}});viewSeller()}catch(e){toast(e.message)}}
+async function suborderStatus(id){try{await api('/api/seller/suborders/'+id+'/status',{method:'POST',body:{status:$('so_'+id).value}});toast('Status updated');viewSeller()}catch(e){toast(e.message)}}
+async function requestWithdrawal(){try{await api('/api/seller/withdrawals',{method:'POST',body:{amount:$('wd_amt').value,method:$('wd_method').value,number:$('wd_num').value}});toast('Withdrawal requested');viewSeller()}catch(e){toast(e.message)}}
+async function adTopup(){try{await api('/api/seller/ad-wallet/topup',{method:'POST',body:{amount:$('ad_amt').value,method:$('ad_method').value,txn_id:$('ad_txn').value}});toast('Top-up submitted for admin verification');viewSeller()}catch(e){toast(e.message)}}
+async function createCampaign(){try{await api('/api/seller/ads',{method:'POST',body:{product_id:$('camp_product').value,name:$('camp_name').value,placement:$('camp_place').value,bid_type:$('camp_type').value,bid:$('camp_bid').value,daily_budget:$('camp_budget').value}});toast('Campaign submitted for approval');viewSeller()}catch(e){toast(e.message)}}
+async function campaignStatus(id,status){try{await api('/api/seller/ads/'+id+'/status',{method:'POST',body:{status}});viewSeller()}catch(e){toast(e.message)}}
+async function saveStore(){try{await api('/api/seller/payout',{method:'PATCH',body:{business_name:$('st_biz').value,address:$('st_addr').value,payout_method:$('st_method').value,payout_number:$('st_num').value,payout_name:$('st_holder').value}});toast('Store saved');viewSeller()}catch(e){toast(e.message)}}
+
+/* ---------- Super Admin ---------- */
+async function viewAdmin(){
+  if(!user||user.role!=='admin'){$('app').innerHTML=`<div class="form"><h2>Super Admin Login</h2>
+  <p class="mut">Admin account is created from server environment (ADMIN_EMAIL / ADMIN_PASSWORD). Change the default password immediately after first login.</p>
+  <label>Email</label><input id="li_email" type="email"><label>Password</label><input id="li_pw" type="password">
+  <button class="btn" style="width:100%" onclick="doLogin()">Login as Admin</button></div>`;return}
+  const tabs=[['dashboard','Dashboard'],['products','Products'],['offers','Product Offer Manager'],['orders','Orders'],['categories','Categories'],
+  ['coupons','Coupons'],['reviews','Reviews'],['blog','Blog'],['sellers','Seller Applications'],['approvals','Product Approvals'],
+  ['commissions','Commissions'],['referral','Referral Management'],['withdrawals','Withdrawals'],['ads','Ad Management'],
+  ['support','Support & Live Chat'],['reports','Reports & Analytics'],['users','Customers & Users'],
+  ['theme','Customise theme'],['store','Store, Payment, SEO & Tracking'],['password','Email & Password']];
+  $('app').innerHTML=`<h2>Admin Panel — Roisen Super Admin</h2><div class="layout">
+  <aside class="side">${tabs.map(([k,l])=>`<a class="${adminTab===k?'on':''}" onclick="adminTab='${k}';viewAdmin()">${tabIcon(k)}${l}</a>`).join('')}
+  <a href="#/">${icon('store','sm')}View shop</a><a onclick="logout()">${icon('logout','sm')}Logout</a></aside><section id="adminBody">Loading…</section></div>`;
+  const b=$('adminBody');
+  try{
+    if(adminTab==='dashboard'){
+      const d=await api('/api/admin/dashboard');const s=d.stats;
+      b.innerHTML=`<div class="stats">
+      <div class="stat"><b>${s.orders}</b>Total orders</div><div class="stat"><b>${s.pending_orders}</b>Pending orders</div>
+      <div class="stat"><b>${money(s.sales)}</b>Sales</div><div class="stat"><b>${s.products}</b>Products</div>
+      <div class="stat"><b>${s.customers}</b>Customers</div><div class="stat"><b>${s.sellers}</b>Sellers</div>
+      <div class="stat"><b>${s.pending_sellers}</b>Pending seller applications</div><div class="stat"><b>${s.pending_products}</b>Pending product approvals</div>
+      <div class="stat"><b>${money(s.commission)}</b>Roisen commission earned</div><div class="stat"><b>${money(s.ad_revenue)}</b>Ad revenue</div>
+      <div class="stat"><b>${money(s.referral_pending)}</b>Referral pending</div><div class="stat"><b>${s.withdrawals_pending}</b>Pending withdrawals</div>
+      <div class="stat"><b>${s.support_unread}</b>Unread support messages</div></div>
+      <div class="panel"><h3>Latest orders</h3>${d.latest_orders.map(o=>`<p><b>#${o.id}</b> ${esc(o.customer_name)} · ${money(o.total)} <span class="pill">${esc(o.status)}</span></p>`).join('')||'<p class="mut">No orders yet.</p>'}</div>`;
+    }else if(adminTab==='products'||adminTab==='approvals'||adminTab==='offers'){
+      const {products}=await api('/api/admin/products');
+      const list=adminTab==='approvals'?products.filter(p=>p.status==='pending'):products;
+      b.innerHTML=`<div class="panel"><h3>${adminTab==='approvals'?'Pending product approvals':adminTab==='offers'?'Product Offer Manager (sale prices)':'All marketplace products'}</h3>
+      <table><tr><th>Image</th><th>Product</th><th>Seller</th><th>Category</th><th>Price / Sale</th><th>Stock</th><th>Status</th><th>Actions</th></tr>
+      ${list.map(p=>`<tr><td><img src="${esc(p.image_url)}" width="52" height="52" style="object-fit:cover;border-radius:8px"></td>
+      <td><b>${esc(p.title)}</b></td><td>${esc(p.store_name)}</td><td>${esc(p.category_name)}</td>
+      <td>${money(p.price)} / ${p.sale_price?money(p.sale_price):'—'}<br><input id="sale_${p.id}" type="number" placeholder="New sale price" style="width:110px;padding:6px">
+      <button class="btn small ghost" onclick="adminSale(${p.id})">Set offer</button></td><td>${p.stock}</td>
+      <td><span class="pill">${esc(p.status)}</span></td>
+      <td><button class="btn small" onclick="adminProductStatus(${p.id},'approved')">Approve</button>
+      <button class="btn small red" onclick="adminProductStatus(${p.id},'rejected')">Reject</button>
+      <button class="btn small ghost" onclick="adminProductStatus(${p.id},'paused')">Pause</button>
+      <button class="btn small ghost" onclick="if(confirm('Delete product?'))adminDeleteProduct(${p.id})">Delete</button></td></tr>`).join('')||'<tr><td colspan="8">Nothing here.</td></tr>'}</table></div>`;
+    }else if(adminTab==='orders'){
+      const {orders}=await api('/api/admin/orders');
+      b.innerHTML=orders.length?orders.map(o=>`<div class="panel"><b>Order #${o.id}</b> <span class="pill">${esc(o.status)}</span>
+      ${esc(o.customer_name)} · ${esc(o.phone)} · ${esc(o.address)}<br>
+      <span class="mut">${esc(o.payment_method)} ${o.txn_id?'TrxID '+esc(o.txn_id):''} · Subtotal ${money(o.subtotal)} − discount ${money(o.discount)} + delivery ${money(o.delivery_charge)} = <b>${money(o.total)}</b></span>
+      ${o.items.map(i=>`<div>${esc(i.title)} × ${i.qty}</div>`).join('')}
+      ${o.suborders.map(s=>`<div class="mut">↳ ${esc(s.store_name)} suborder #${s.id}: ${money(s.subtotal)} − commission ${money(s.commission)} = seller ${money(s.seller_net)} <span class="pill">${esc(s.status)}</span>
+      <select id="aso_${s.id}" style="width:170px;display:inline-block;padding:6px">${['accepted','processing','ready_to_ship','shipped','delivered','cancelled','returned'].map(x=>`<option ${s.status===x?'selected':''}>${x}</option>`).join('')}</select>
+      <button class="btn small" onclick="adminSuborder(${s.id})">Update</button></div>`).join('')}</div>`).join(''):'<div class="panel">No orders yet.</div>';
+    }else if(adminTab==='categories'){
+      b.innerHTML=`<div class="panel"><h3>Categories (${categories.length}) — existing Roisen 8 first</h3>
+      ${categories.map((c,i)=>`<p>${i+1}. <img src="${esc(c.image_url)}" width="36" height="36" style="object-fit:cover;border-radius:7px;vertical-align:middle"> <b>${esc(c.name)}</b> ${c.is_existing?'<span class="pill">Roisen original</span>':''}<br><span class="mut">${esc((c.subcategories||[]).join(', '))}</span></p>`).join('')}
+      <h4>Add category</h4><label>Name</label><input id="cat_name"><button class="btn" onclick="adminAddCategory()">Add category</button></div>`;
+    }else if(adminTab==='coupons'){
+      const {coupons}=await api('/api/admin/coupons');
+      b.innerHTML=`<div class="panel"><h3>Coupons</h3>${coupons.map(c=>`<p><b>${esc(c.code)}</b> ${c.percent?c.percent+'% off':money(c.amount)+' off'} (min ${money(c.min_order)}) <button class="btn small red" onclick="adminDeleteCoupon(${c.id})">Delete</button></p>`).join('')}
+      <label>Code</label><input id="cp_code"><label>Percent off</label><input id="cp_pct" type="number"><label>Minimum order</label><input id="cp_min" type="number">
+      <button class="btn" onclick="adminAddCoupon()">Create coupon</button></div>`;
+    }else if(adminTab==='reviews'){
+      const {reviews}=await api('/api/admin/reviews');
+      b.innerHTML=`<div class="panel"><h3>Reviews</h3>${reviews.map(r=>`<p><span class="stars">${stars(r.rating)}</span> <b>${esc(r.title)}</b> — ${esc(r.body||'')} <span class="mut">by ${esc(r.name||'')}</span> <button class="btn small red" onclick="adminDeleteReview(${r.id})">Delete</button></p>`).join('')||'<p class="mut">No reviews.</p>'}</div>`;
+    }else if(adminTab==='blog'){
+      const {posts}=await api('/api/blog');
+      b.innerHTML=`<div class="panel"><h3>Blog</h3>${posts.map(p=>`<p><b>${esc(p.title)}</b><br>${esc(p.body||'')}</p>`).join('')}
+      <label>Title</label><input id="bl_title"><label>Body</label><textarea id="bl_body"></textarea><button class="btn" onclick="adminBlog()">Publish post</button></div>`;
+    }else if(adminTab==='sellers'){
+      const {sellers}=await api('/api/admin/sellers');
+      b.innerHTML=`<div class="panel"><h3>Sellers &amp; Applications</h3><table><tr><th>Store</th><th>Owner</th><th>Payout</th><th>Status</th><th>Actions</th></tr>
+      ${sellers.map(s=>`<tr><td><b>${esc(s.business_name)}</b><br><span class="mut">${esc(s.address||'')}</span></td>
+      <td>${esc(s.name)}<br><span class="mut">${esc(s.email)} ${esc(s.phone||'')}</span></td>
+      <td>${esc(s.payout_method||'')} ${esc(s.payout_number||'')}</td><td><span class="pill">${esc(s.status)}</span></td>
+      <td><button class="btn small" onclick="adminSeller(${s.id},'approved')">Approve</button>
+      <button class="btn small ghost" onclick="adminSeller(${s.id},'suspended')">Suspend</button>
+      <button class="btn small red" onclick="adminSeller(${s.id},'rejected')">Reject</button></td></tr>`).join('')}</table>
+      <p class="mut">Suspended/rejected sellers' products immediately disappear from the shop. Financial history is kept.</p></div>`;
+    }else if(adminTab==='commissions'){
+      const d=await api('/api/admin/commissions');
+      b.innerHTML=`<div class="panel"><h3>Marketplace Commissions (${d.commission_percent}%)</h3>
+      <label>Global commission %</label><input id="comm_pct" type="number" value="${d.commission_percent}" style="max-width:160px">
+      <button class="btn small" onclick="adminSettings({commission_percent:$('comm_pct').value})">Save</button>
+      <table><tr><th>Suborder</th><th>Seller</th><th>Sale</th><th>Commission</th><th>Seller net</th><th>Status</th></tr>
+      ${d.suborders.map(s=>`<tr><td>#${s.id} (order #${s.order_id})</td><td>${esc(s.store_name)}</td><td>${money(s.subtotal)}</td><td>${money(s.commission)}</td><td>${money(s.seller_net)}</td><td><span class="pill">${esc(s.status)}</span></td></tr>`).join('')}</table></div>`;
+    }else if(adminTab==='referral'){
+      const d=await api('/api/admin/referral');
+      b.innerHTML=`<div class="panel"><h3>Referral Management</h3><p class="mut">Tiers [max order, reward]: ${esc(JSON.stringify(d.tiers))}</p>
+      <label>Tier 1 max / reward</label><div class="row"><input id="t1m" type="number" value="${d.tiers[0]?.[0]||1000}"><input id="t1r" type="number" value="${d.tiers[0]?.[1]||20}"></div>
+      <label>Tier 2 max / reward</label><div class="row"><input id="t2m" type="number" value="${d.tiers[1]?.[0]||2000}"><input id="t2r" type="number" value="${d.tiers[1]?.[1]||50}"></div>
+      <label>Tier 3 max / reward</label><div class="row"><input id="t3m" type="number" value="${d.tiers[2]?.[0]||5000}"><input id="t3r" type="number" value="${d.tiers[2]?.[1]||100}"></div>
+      <button class="btn" onclick="saveTiers()">Save referral tiers</button>
+      <h4>Rewards</h4>${d.rewards.map(r=>`<p>${esc(r.name)} (${esc(r.email)}) order #${r.order_id}: ${money(r.amount)} <span class="pill">${esc(r.status)}</span>
+      ${r.status==='pending'?`<button class="btn small" onclick="adminReferral(${r.id},'approved')">Approve &amp; credit</button><button class="btn small red" onclick="adminReferral(${r.id},'rejected')">Reject</button>`:''}</p>`).join('')||'<p class="mut">No rewards yet.</p>'}</div>`;
+    }else if(adminTab==='withdrawals'){
+      const {withdrawals}=await api('/api/admin/withdrawals');
+      b.innerHTML=`<div class="panel"><h3>Withdrawal Requests</h3>${withdrawals.map(w=>`<p><b>${esc(w.business_name)}</b>: ${money(w.amount)} via ${esc(w.method)} ${esc(w.number||'')} <span class="pill">${esc(w.status)}</span>
+      <button class="btn small ghost" onclick="adminWithdrawal(${w.id},'processing')">Processing</button>
+      <button class="btn small" onclick="adminWithdrawal(${w.id},'paid')">Mark paid</button>
+      <button class="btn small red" onclick="adminWithdrawal(${w.id},'rejected')">Reject</button></p>`).join('')||'<p class="mut">No withdrawals.</p>'}</div>`;
+    }else if(adminTab==='ads'){
+      const d=await api('/api/admin/ads');
+      b.innerHTML=`<div class="panel"><h3>Ad Management</h3><h4>Campaigns</h4>
+      ${d.campaigns.map(c=>`<p><b>${esc(c.name)}</b> — ${esc(c.product_title)} by ${esc(c.business_name)} <span class="pill">${esc(c.status)}</span><br>
+      <span class="mut">${c.bid_type} bid ${money(c.bid)} · budget ${money(c.daily_budget)}/day · impressions ${c.impressions} · clicks ${c.clicks} · spend ${money(c.spent)}</span>
+      <button class="btn small" onclick="adminAd(${c.id},'active')">Approve / Activate</button>
+      <button class="btn small ghost" onclick="adminAd(${c.id},'paused')">Pause</button>
+      <button class="btn small red" onclick="adminAd(${c.id},'rejected')">Reject</button></p>`).join('')||'<p class="mut">No campaigns.</p>'}
+      <h4>Ad wallet top-ups (verify TrxID first)</h4>
+      ${d.topups.filter(t=>t.type==='topup').map(t=>`<p>${esc(t.business_name)}: ${money(t.amount)} via ${esc(t.method)} TrxID ${esc(t.txn_id)} <span class="pill">${esc(t.status)}</span>
+      ${t.status==='pending'?`<button class="btn small" onclick="adminTopup(${t.id},'approved')">Approve &amp; credit</button><button class="btn small red" onclick="adminTopup(${t.id},'rejected')">Reject</button>`:''}</p>`).join('')||'<p class="mut">No top-ups.</p>'}</div>`;
+    }else if(adminTab==='support'){
+      const {conversations}=await api('/api/support');
+      b.innerHTML=`<div class="panel"><h3>Support &amp; Live Chat Inbox</h3>
+      ${conversations.map(c=>`<p><b>${esc(c.user?c.user.name:'User')}</b> (${esc(c.user?c.user.role:'')}) · ${c.messages} messages ${c.unread?`<span class="badge">${c.unread} unread</span>`:''}
+      <button class="btn small" onclick="adminThread('${esc(c.conversation_key)}')">Open &amp; reply</button></p>`).join('')||'<p class="mut">No conversations yet. Seller/customer messages appear here.</p>'}
+      <div id="threadBox"></div></div>`;
+    }else if(adminTab==='reports'){
+      const d=await api('/api/admin/reports');
+      b.innerHTML=`<div class="panel"><h3>Sales by category</h3><table><tr><th>Category</th><th>Sales</th><th>Orders</th></tr>
+      ${d.by_category.map(r=>`<tr><td>${esc(r.name)}</td><td>${money(r.sales)}</td><td>${r.orders}</td></tr>`).join('')}</table></div>
+      <div class="panel"><h3>Delivered sales by seller</h3><table><tr><th>Seller</th><th>Sales</th><th>Commission</th><th>Seller net</th></tr>
+      ${d.by_seller.map(r=>`<tr><td>${esc(r.business_name)}</td><td>${money(r.sales)}</td><td>${money(r.commission)}</td><td>${money(r.seller_net)}</td></tr>`).join('')}</table></div>
+      <div class="panel"><h3>Audit log</h3>${d.audit.map(a=>`<p class="mut">${esc(a.created_at)} · ${esc(a.action)} · ${esc(a.details||'')}</p>`).join('')||'<p class="mut">Empty</p>'}</div>`;
+    }else if(adminTab==='users'){
+      const {users}=await api('/api/admin/users');
+      b.innerHTML=`<div class="panel"><h3>Users</h3><table><tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Referral</th></tr>
+      ${users.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.phone||'')}</td><td><span class="pill">${esc(u.role)}</span></td><td>${esc(u.referral_code||'')}</td></tr>`).join('')}</table></div>`;
+    }else if(adminTab==='theme'||adminTab==='store'){
+      const d=await api('/api/admin/settings');const s=d.settings;
+      b.innerHTML=`<div class="panel"><h3>${adminTab==='theme'?'Customise theme':'Store, Payment, SEO & Tracking'}</h3>
+      <label>Store name</label><input id="set_name" value="${esc(s.store_name||'Roisen')}">
+      <label>Primary colour</label><input id="set_primary" type="color" value="${esc(s.theme_primary||'#064e3b')}">
+      <label>Accent colour</label><input id="set_accent" type="color" value="${esc(s.theme_accent||'#f97316')}">
+      <label>Payment methods</label><input value="COD, bKash, Nagad, Rocket (manual TrxID verification)" disabled>
+      <p class="mut">Merchant payment gateway (auto-verified bKash/Nagad) needs your merchant credentials — add them on the server, never in the browser.</p>
+      <button class="btn" onclick="adminSettings({store_name:$('set_name').value,theme_primary:$('set_primary').value,theme_accent:$('set_accent').value})">Save settings</button></div>`;
+    }else if(adminTab==='password'){
+      b.innerHTML=`<div class="panel"><h3>Email &amp; Password</h3><p>Admin email: <b>${esc(user.email)}</b></p>
+      <label>Current password</label><input id="pw_cur" type="password"><label>New password</label><input id="pw_new" type="password">
+      <button class="btn" onclick="changePw()">Change admin password</button></div>`;
+    }
+  }catch(e){b.innerHTML='<div class="panel">'+esc(e.message)+'</div>'}
+}
+async function adminProductStatus(id,status){try{await api('/api/admin/products/'+id+'/status',{method:'POST',body:{status}});toast('Product '+status);viewAdmin()}catch(e){toast(e.message)}}
+async function adminDeleteProduct(id){try{await api('/api/admin/products/'+id,{method:'DELETE'});viewAdmin()}catch(e){toast(e.message)}}
+async function adminSale(id){try{await api('/api/admin/products/'+id,{method:'PATCH',body:{sale_price:$('sale_'+id).value}});toast('Offer price saved');viewAdmin()}catch(e){toast(e.message)}}
+async function adminSeller(id,status){try{await api('/api/admin/sellers/'+id+'/status',{method:'POST',body:{status}});toast('Seller '+status);viewAdmin()}catch(e){toast(e.message)}}
+async function adminSuborder(id){try{await api('/api/admin/suborders/'+id+'/status',{method:'POST',body:{status:$('aso_'+id).value}});toast('Suborder updated');viewAdmin()}catch(e){toast(e.message)}}
+async function adminAddCategory(){try{await api('/api/admin/categories',{method:'POST',body:{name:$('cat_name').value}});await loadCategories();toast('Category added');viewAdmin()}catch(e){toast(e.message)}}
+async function adminAddCoupon(){try{await api('/api/admin/coupons',{method:'POST',body:{code:$('cp_code').value,percent:$('cp_pct').value,min_order:$('cp_min').value}});viewAdmin()}catch(e){toast(e.message)}}
+async function adminDeleteCoupon(id){try{await api('/api/admin/coupons/'+id,{method:'DELETE'});viewAdmin()}catch(e){toast(e.message)}}
+async function adminDeleteReview(id){try{await api('/api/admin/reviews/'+id,{method:'DELETE'});viewAdmin()}catch(e){toast(e.message)}}
+async function adminBlog(){try{await api('/api/admin/blog',{method:'POST',body:{title:$('bl_title').value,body:$('bl_body').value}});toast('Published');viewAdmin()}catch(e){toast(e.message)}}
+async function adminSettings(obj){try{await api('/api/admin/settings',{method:'PATCH',body:obj});toast('Settings saved');applyTheme()}catch(e){toast(e.message)}}
+async function saveTiers(){const tiers=[[+$('t1m').value,+$('t1r').value],[+$('t2m').value,+$('t2r').value],[+$('t3m').value,+$('t3r').value]];adminSettings({referral_tiers:tiers})}
+async function adminReferral(id,status){try{await api('/api/admin/referral/'+id+'/status',{method:'POST',body:{status}});viewAdmin()}catch(e){toast(e.message)}}
+async function adminWithdrawal(id,status){try{await api('/api/admin/withdrawals/'+id+'/status',{method:'POST',body:{status}});toast('Withdrawal '+status);viewAdmin()}catch(e){toast(e.message)}}
+async function adminAd(id,status){try{await api('/api/admin/ads/'+id+'/status',{method:'POST',body:{status}});viewAdmin()}catch(e){toast(e.message)}}
+async function adminTopup(id,status){try{await api('/api/admin/ad-topups/'+id+'/status',{method:'POST',body:{status}});viewAdmin()}catch(e){toast(e.message)}}
+async function adminThread(key){
+  const {messages}=await api('/api/support/thread?key='+encodeURIComponent(key));
+  $('threadBox').innerHTML=`<div class="chatbox">${messages.map(m=>`<div class="msg ${m.sender_role==='admin'?'me':''}"><b>${m.sender_role==='admin'?'Roisen Support (you)':esc(m.sender_role)}</b><br>${esc(m.body)}<br><span class="mut">${esc(m.created_at)}</span></div>`).join('')}</div>
+  <div class="row" style="margin-top:10px"><input id="adminReply" class="grow" placeholder="Reply as Roisen support…">
+  <button class="btn" onclick="adminReplySend('${esc(key)}')">Send reply</button></div>`;
+}
+async function adminReplySend(key){try{await api('/api/support',{method:'POST',body:{conversation_key:key,body:$('adminReply').value}});toast('Reply sent');adminThread(key)}catch(e){toast(e.message)}}
+
+/* ---------- router / init ---------- */
+async function loadCategories(){const d=await api('/api/categories');categories=d.categories;
+$('searchCat').innerHTML='<option value="">All</option>'+categories.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
+$('catnav').innerHTML=`<a href="#/shop">${icon('menu','sm')}<b>All</b></a><a href="#/shop?sort=bestselling">Today's Deals</a><a href="#/account">Customer Service</a><a href="#/sell-register">Sell on Roisen</a><a href="#/sellercentral">Seller Central</a><a href="#/admin">Admin</a>`+categories.map(c=>`<a href="#/shop?category=${encodeURIComponent(c.name)}">${catIcon(c.name)}${esc(c.name)}</a>`).join('');
+const fc=$('footContact');if(fc)fc.innerHTML=`${icon('pin','sm')} Dhaka, Bangladesh<br>${icon('mail','sm')} Roisen support via account chat<br>${icon('phone','sm')} Order support: see your order page`}
+async function applyTheme(){try{const s=await api('/api/settings');document.documentElement.style.setProperty('--green',s.theme_primary);document.documentElement.style.setProperty('--orange',s.theme_accent)}catch{}}
+async function router(){
+  closeModal();
+  const hash=location.hash||'#/';const [route,qs]=hash.slice(2).split('?');const params=new URLSearchParams(qs||'');
+  try{
+    if(route===''||route==='/')await viewHome();
+    else if(route==='shop')await viewShop(params);
+    else if(route==='cart')viewCart();
+    else if(route==='checkout')viewCheckout();
+    else if(route==='login')viewLogin();
+    else if(route==='register')viewRegister();
+    else if(route==='sell-register')viewSellRegister();
+    else if(route==='account')await viewAccount();
+    else if(route==='sellercentral')await viewSeller();
+    else if(route==='admin')await viewAdmin();
+    else await viewHome();
+  }catch(e){$('app').innerHTML='<div class="panel"><h2>Something went wrong</h2><p>'+esc(e.message)+'</p><a class="btn" href="#/">Go home</a></div>'}
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',router);
+(async()=>{saveCart();await applyTheme();await loadCategories();await refreshMe();
+  // referral attribution
+  const ref=new URLSearchParams(location.search).get('ref');if(ref)sessionStorage.setItem('roisen_ref',ref);
+  await router();
+  setInterval(()=>{if(user&&(accountTab==='support'||sellerTab==='support')&&$('chatBox'))loadChat()},8000);
+})();
+</script>
+</body></html>

@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: roisen-marketplace
+    runtime: node
+    plan: starter
+    buildCommand: "echo no build needed"
+    startCommand: "node server.js"
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: ADMIN_EMAIL
+        value: admin@roisenbd.com
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DB_PATH
+        value: /var/data/roisen.db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+    disk:
+      name: roisen-data
+      mountPath: /var/data
+      sizeGB: 5

@@ -1,0 +1,8 @@
+data/
+uploads/*
+!uploads/.gitkeep
+.env
+node_modules/
+# Seed photos ship as base64 text (*.jpg.b64) and are decoded to .jpg on server
+# startup, so the binary .jpg files themselves are not pushed to GitHub.
+public/images/photos/*.jpg
